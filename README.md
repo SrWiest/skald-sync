@@ -1,4 +1,10 @@
-# Skald Sync
+<p align="center"><img src="docs/banner.png" alt="skald-sync" width="100%"></p>
+
+<p align="center">
+
+![Python](https://img.shields.io/badge/Python-0f8a6a?style=flat-square) ![stdlib](https://img.shields.io/badge/stdlib-0f8a6a?style=flat-square) ![licença MIT](https://img.shields.io/badge/licença_MIT-f2bd45?style=flat-square)
+
+</p>
 
 ## Descrição
 Servidor local de sincronização do Skald entre aparelhos (celular e PC). Escuta em `127.0.0.1:8098` e é destinado a ficar atrás do nginx sob o prefixo `/sync/*`. Não exige conta nem e-mail: um aparelho cria um grupo e recebe um código de pareamento de 8 caracteres válido por 10 minutos; o outro aparelho informa o código para compartilhar os mesmos dados. Cada grupo armazena um único documento JSON (playlists, favoritos, histórico e tocando agora) com controle de versão. O PUT só grava quando `versao_base` é igual à versão atual; caso contrário, retorna 409 com os dados atuais para o cliente mesclar e reenviar.
